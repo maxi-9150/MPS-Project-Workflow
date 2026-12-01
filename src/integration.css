@@ -25,3 +25,10 @@
 @media(max-width:760px){.area-examples{gap:12px;}.area-model{width:120px;}.hi.workflow-embedded .histages>span{flex:0 1 auto;}}
 
 @media(min-width:761px) and (max-width:1100px){.shell:not(.workflow-embedded){grid-template-columns:72px minmax(0,1fr);}.shell:not(.workflow-embedded)>aside{padding:16px 8px;min-height:0;}.shell:not(.workflow-embedded)>aside .logo{width:52px;height:auto;}.shell:not(.workflow-embedded)>aside :is(.profile,.community,.textsize){display:none;}.shell:not(.workflow-embedded)>aside nav button{font-size:0;justify-content:center;}.shell:not(.workflow-embedded)>aside nav button img{width:20px;height:20px;}}
+/* Keep all five stages visible; the final label must retain intrinsic width. */
+.hi.workflow-embedded .histages{width:100%;max-width:100%;gap:12px;}
+.hi.workflow-embedded .histages>span{flex:1 1 auto;min-width:max-content;white-space:nowrap;}
+.hi.workflow-embedded .histages>span:last-child{flex:0 0 auto;}
+.hi.workflow-embedded .histages>span:not(:last-child)::after{flex:1 1 auto;width:auto;min-width:12px;margin:0 0 0 8px;}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));}.tabs button{min-width:0;white-space:normal;}
+@media(max-width:760px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr));}.hi.workflow-embedded .histages>span{flex:0 1 auto;min-width:0;}.hi.workflow-embedded .histages>span::after{display:none;}}
