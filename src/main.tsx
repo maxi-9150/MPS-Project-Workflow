@@ -9,7 +9,7 @@ import './style.css';
 type Draft=typeof initialDraft;
 const icons=['imgIconCalendarDays','imgIcon','imgIcon1','imgIcon2','imgIcon3','imgIcon4','imgIcon5','imgIcon6'];
 const nav=['Calendar','Groups','Assigned tests','Exercise sets','Learning content','Video lessons','Protau','Downloads'];
-function Icon({name,size=16}:{name:string,size?:number}){return <img alt="" src={`/assets/${name}.svg`} width={size} height={size}/>;}
+function Icon({name,size=16}:{name:string,size?:number}){return <img alt="" src={`${import.meta.env.BASE_URL}assets/${name}.svg`} width={size} height={size}/>;}
 function Button({children,onClick,primary=false,disabled=false}:{children:React.ReactNode,onClick?:()=>void,primary?:boolean,disabled?:boolean}){return <button type="button" disabled={disabled} className={primary?'primary':''} onClick={onClick}>{children}</button>;}
 function App(){
  const [page,setPage]=useState('overview');const [step,setStep]=useState(0);const [draft,setDraft]=useState<Draft>(()=>{try{const d=JSON.parse(localStorage.getItem('info5900-draft-v1')||'null');return d?{...initialDraft,...d,reviewed:false}:initialDraft;}catch{return initialDraft;}});
@@ -28,7 +28,7 @@ function App(){
  const selectedMaterials=materials.filter(material=>draft.selected.includes(material.id));
  const openOther=(label:string)=>{if(label==='Groups')go('overview');else if(label==='Assigned tests')go('assignments');else setDialog(`${label} is outside this F3 prototype. Calendar and the design system are still being revised.`);};
  return <div className="shell" style={{fontSize:`${zoom}%`}}>
- <aside><img className="logo" src="/assets/imgModeText.svg" alt="elicėjus" width="103" height="32"/><button className="profile" onClick={()=>setDialog('Emma Taylor · Teacher. Sample account for usability testing.')}><span className="avatar"><Icon name="imgIconUser" size={14}/></span><span><strong>Emma Taylor</strong><small>Teacher</small></span><Icon name="imgIconChevronsUpDown" size={14}/></button>
+ <aside><img className="logo" src={`${import.meta.env.BASE_URL}assets/imgModeText.svg`} alt="elicėjus" width="103" height="32"/><button className="profile" onClick={()=>setDialog('Emma Taylor · Teacher. Sample account for usability testing.')}><span className="avatar"><Icon name="imgIconUser" size={14}/></span><span><strong>Emma Taylor</strong><small>Teacher</small></span><Icon name="imgIconChevronsUpDown" size={14}/></button>
  <nav aria-label="Teacher navigation">{nav.map((n,i)=><button key={n} aria-current={(n==='Groups'&&page!=='assignments')||(n==='Assigned tests'&&page==='assignments')?'page':undefined} onClick={()=>openOther(n)}><Icon name={icons[i]}/>{n}</button>)}</nav><div className="community"><button onClick={()=>setDialog('Teacher community is outside this local prototype.')}><Icon name="imgNameFacebookColorsOriginal"/>Facebook group<Icon name="imgIconExternalLink" size={14}/></button></div><div className="textsize"><small>Text size</small><div><button aria-label="Decrease text size" onClick={()=>setZoom(Math.max(90,zoom-10))}><Icon name="imgIconMinus" size={14}/></button><output>{zoom}%</output><button aria-label="Increase text size" onClick={()=>setZoom(Math.min(130,zoom+10))}><Icon name="imgIconPlus" size={14}/></button></div></div></aside>
  <main>
  <header>

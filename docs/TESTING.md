@@ -42,3 +42,8 @@
 ## Remaining verification
 
 Full automated browser regression, narrow viewport visual QA, modal focus trapping, full assistive-technology audit, save/restore after refresh, both action branches with all invalid/empty combinations, complete asset geometry comparison across all design frames, live backend/calendar operations and GitHub Actions result. Domain tests are not a substitute for these checks. CI configuration is included; its remote result must be checked separately.
+
+
+## GitHub Pages · 1 Dec 2026
+
+Publish the merged main branch at /MPS-Project-Workflow/. Added the Vite base path and adjusted runtime icon/logo URLs to use BASE_URL. Three main-branch domain tests, TypeScript and Vite build pass locally. This deploys the PR #2 implementation; the independent high-fidelity branch remains separate.
