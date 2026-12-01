@@ -1,3 +1,20 @@
+# Final v4 integration acceptance · 1 Dec 2026
+
+Source scope was read from final deliverables (1978:3/6/8/9) before implementation; canonical UI is v4 2009:31036. [Source mapping and boundaries](V4-ALIGNMENT.md).
+
+- 18 domain tests pass locally and in GitHub Actions; TypeScript and Vite build pass.
+- Six Chromium browser tests pass on Ubuntu 24.04: four recipients including Liam reach confirmation and the preserved AssignedTests list; practice-only delivery and reload persistence; transactional library add and same-position replacement; support Save/Cancel with Sofia unset; whole-class conflict resolution and linked Undo; ambiguous submission recovers with one record; six widths (1440/1280/1024/800/390/320) with no page overflow, footer overlap or escaping step labels.
+- The browser test also opens the maths preview and teacher-only answer key, the More filters dialog, and checks the mobile modal fits horizontally.
+- Passing browser run: https://github.com/maxi-9150/MPS-Project-Workflow/actions/runs/46767694648
+- [Desktop review screenshot](screenshots/final-v4/materials.png) and [mobile maths preview](screenshots/final-v4/preview-mobile.png) were rendered in the test browser and inspected. Corrected the final step label width and compact tab wrapping after the first screenshot pass.
+- Existing Shaurya entry/detail/AssignedTests modules remain in use. New records are synchronized back to the existing list and remain browser-local.
+
+These are prototype implementation checks, not teacher usability research or production API verification. No claim of exhaustive pixel equivalence for all final catalogue frames; real backend/Calendar/permission contracts and real content remain unverified. The first browser run needed an OS pin (ubuntu-latest moved past Playwright support); another run identified a missing accessible name on the failure simulation selector, which was fixed before the passing run.
+
+---
+
+Historical checks below:
+
 # Verification · 22 Oct 2026
 
 ## Assigned tests

@@ -1,3 +1,4 @@
+import {MathText} from './MathPreview';
 import {Fragment, useState} from 'react';
 import {groups, evidenceLabel, ReviewGlyph} from './RecommendedReview';
 import {students} from './domain.mjs';
@@ -70,7 +71,7 @@ export function RecommendationDetail({groupIndex, recipients, flagged, onToggleF
             <h3>Question evidence</h3>
             <p className="muted">{group.source} · {group.date} · Sample responses</p>
             <table><thead><tr><th>Item</th><th>Question</th><th>Student answer</th><th>Correct answer</th><th>Result</th></tr></thead>
-              <tbody>{responses[rosterIndex].map(([item, question, answer, expected])=><tr key={item}><td>{item}</td><td>{question}</td><td>{answer}</td><td>{expected}</td><td><span className={answer===expected?'evidence-pill repeated':'badge warning'}>{answer===expected?'Correct':'Incorrect'}</span></td></tr>)}</tbody>
+              <tbody>{responses[rosterIndex].map(([item, question, answer, expected])=><tr key={item}><td>{item}</td><td><MathText text={question}/></td><td><MathText text={answer}/></td><td><MathText text={expected}/></td><td><span className={answer===expected?'evidence-pill repeated':'badge warning'}>{answer===expected?'Correct':'Incorrect'}</span></td></tr>)}</tbody>
             </table>
             {rosterIndex===1&&<p>The overview reports four responses. This prototype displays one documented example.</p>}
             {rosterIndex===2&&<p>Insufficient evidence · One related response. Suggested level is unset.</p>}

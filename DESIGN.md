@@ -1,3 +1,7 @@
+# Current implementation · final v4 integration
+
+The current product baseline is BBright baseline v4 (2009:31036), scoped by final deliverables 1978:3/6/8/9. See [the source-to-code integration map](docs/V4-ALIGNMENT.md). Shaurya’s entry, evidence and Assigned tests components remain; missing review, library, support and planning subflows are added inside the existing shell. Production contracts remain unverified. Historical notes below are retained for provenance and do not override this baseline.
+
 # Design baseline and implementation mapping
 
 [Source file](https://www.figma.com/design/evA3w2TOuO6N1AXL5Oldnv/INFO5900-Internal-Design-Files?node-id=98-6048). Read on 22 Oct 2026 through Figma MCP. Figma itself was not edited.

@@ -1,3 +1,13 @@
+# INFO5900 · Final v4 interactive prototype
+
+[Open the hosted prototype](https://maxi-9150.github.io/MPS-Project-Workflow/).
+
+The frontend preserves Shaurya’s recommendation, evidence and Assigned tests views, and adds the final v4 material library, optional support, exercise-only assignment, whole-class scheduling, local safe recovery and linked Undo. [Scope and source mapping](docs/V4-ALIGNMENT.md).
+
+All data is synthetic and browser-local. No production student delivery or Calendar service is connected. Run `pnpm install --frozen-lockfile`, `pnpm test`, `pnpm build`, then `pnpm dev`. Browser acceptance: `pnpm exec playwright install chromium` then `pnpm exec playwright test`. Add `?testing=1` to expose prototype failure controls.
+
+---
+
 # INFO5900 · Figma development workflow
 
 Private F3 usability-test prototype. React + TypeScript + Vite + plain CSS. Sample data only; no real assignments, student records or calendar writes.
