@@ -3214,6 +3214,7 @@ export default function ReviewWorkflow({entry = "draft", recipients, onBack, onA
             <label>
               Submission
               <select
+                aria-label="Submission"
                 value={submitMode}
                 onChange={(e) => setSubmitMode(e.target.value)}
               >
