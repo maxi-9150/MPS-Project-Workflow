@@ -1,8 +1,9 @@
+import {MathText} from './MathPreview';
 import {useState} from 'react';
 import {ReviewGlyph} from './RecommendedReview';
 import {materials} from './domain.mjs';
 
-type Snapshot = {recipients: string[]; selected: string[]; start: string; due: string};
+type Snapshot = {recipients: string[]; selected: string[]; start: string; due: string; title?:string; recordId?:string};
 type Test = {
   id: string;
   title: string;
@@ -41,7 +42,7 @@ export function AssignedTests({snapshots, onBack}: {snapshots: Snapshot[]; onBac
   const [followUp, setFollowUp] = useState<'plan'|'draft'|null>(null);
   const [savedFollowUps, setSavedFollowUps] = useState<string[]>([]);
   const tests: Test[] = [...snapshots.map((snapshot, index): Test=>({
-    id:`local-${index}`, title:'Equivalent fractions review', group:'6A', status:'Not started',
+    id:snapshot.recordId||`local-${index}`, title:snapshot.title||'Equivalent fractions review', group:'6A', status:'Not started',
     score:'—', solved:0, total:snapshot.recipients.length, snapshot,
   })).reverse(), ...examples];
   const visible = tests.filter(test=>Boolean(test.archived)===archive &&
@@ -49,9 +50,9 @@ export function AssignedTests({snapshots, onBack}: {snapshots: Snapshot[]; onBac
     test.title.toLowerCase().includes(search.trim().toLowerCase()));
   const snapshot = active?.snapshot;
   const studentSample = student && sample ? sampleProgress[student] : undefined;
-  const sampleRoster = snapshot?.recipients.filter(name=>name in sampleProgress) ?? [];
+  const sampleRoster = snapshot?.recipients ?? [];
   const followUpRoster = sampleRoster.filter(name=>name==='Noah Wilson'||name==='Sofia Martin');
-  const maxItems = sample ? 3 : snapshot?.selected.length ?? 0;
+  const maxItems = (snapshot?.selected ?? []).reduce((n,id)=>n+(id==='practice'?3:id==='numberline'||id==='strips'?4:0),0);
   const listHeading = archive?'Archive':'Assigned tests';
   const draftSaved = active && savedFollowUps.includes(active.id);
 
@@ -100,7 +101,7 @@ export function AssignedTests({snapshots, onBack}: {snapshots: Snapshot[]; onBac
           <thead><tr><th scope="col">Student</th><th scope="col">Progress</th><th scope="col">Completion</th><th scope="col">Evidence since review</th><th scope="col">Actions</th></tr></thead>
           <tbody>{(sample?sampleRoster:snapshot.recipients).map(name=>{
             const example = sample ? sampleProgress[name] : undefined;
-            const completed = example?.completed ?? 0;
+            const completed = !sample?0:name==='Amelia Reed'?maxItems:name==='Noah Wilson'?Math.min(maxItems,(snapshot?.selected.includes('practice')?2:0)+(snapshot?.selected.includes('numberline')?2:0)):0;
             const status = completed===0?'Not started':completed===maxItems?'Completed':'In progress';
             return <tr key={name}>
               <th scope="row">{name}</th><td>{completed}/{maxItems}<progress className="test-progress" value={completed} max={Math.max(1,maxItems)} aria-label={`Progress for ${name}`}/></td>
@@ -117,8 +118,8 @@ export function AssignedTests({snapshots, onBack}: {snapshots: Snapshot[]; onBac
       <h2 id="test-evidence-heading">{student} · Evidence</h2>
       {studentSample?<><p className="muted">Catalogue sample · Finding equivalent fractions</p>
         <div className="test-comparison">
-          <article><h3>Before · Fractions checkpoint</h3><p>{studentSample.before}</p><span className="badge warning">Incorrect</span></article>
-          <article><h3>After · Review practice</h3><p>{studentSample.after}</p><span className={studentSample.completed?'evidence-pill repeated':'evidence-pill'}>{studentSample.completed?'Correct':'Not started'}</span></article>
+          <article><h3>Before · Fractions checkpoint</h3><p><MathText text={studentSample.before}/></p><span className="badge warning">Incorrect</span></article>
+          <article><h3>After · Review practice</h3><p><MathText text={studentSample.after}/></p><span className={studentSample.completed?'evidence-pill repeated':'evidence-pill'}>{studentSample.completed?'Correct':'Not started'}</span></article>
         </div>
         <article><h3>{studentSample.assessment}</h3><p>{studentSample.summary}</p></article>
       </>:<p>No new responses are available for this local assignment.</p>}
