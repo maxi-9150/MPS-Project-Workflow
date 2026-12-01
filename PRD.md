@@ -1,3 +1,7 @@
+# Current implementation · final v4 integration
+
+The current product baseline is BBright baseline v4 (2009:31036), scoped by final deliverables 1978:3/6/8/9. See [the source-to-code integration map](docs/V4-ALIGNMENT.md). Shaurya’s entry, evidence and Assigned tests components remain; missing review, library, support and planning subflows are added inside the existing shell. Production contracts remain unverified. Historical notes below are retained for provenance and do not override this baseline.
+
 # F3 PRD · provisional development baseline
 
 Baseline: 22 Oct 2026. Derived from INFO5900 Internal Design Files, **mid-fidelity v3**, F3 handoff specifications. This is a newly authored requirements synthesis, not a recovered original PRD. Final course rubric and production API contracts are not yet provided.
